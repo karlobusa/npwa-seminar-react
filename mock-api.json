@@ -1,0 +1,139 @@
+{
+  "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c001",
+  "lastMigration": 29,
+  "name": "Katalog dalmatinskih vina — mock API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "127.0.0.1",
+  "routes": [
+    {
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c002",
+      "documentation": "Vrste vina",
+      "method": "get",
+      "endpoint": "vrste",
+      "responses": [
+        {
+          "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c003",
+          "body": "[\n  {\n    \"id\": \"bijelo\",\n    \"naziv\": \"Bijelo\"\n  },\n  {\n    \"id\": \"crno\",\n    \"naziv\": \"Crno\"\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "databucketID": "",
+          "bodyType": "INLINE",
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null,
+      "type": "http"
+    },
+    {
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c004",
+      "documentation": "Sorte bijelih vina",
+      "method": "get",
+      "endpoint": "vrste/bijelo/sorte",
+      "responses": [
+        {
+          "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c005",
+          "body": "[\n  {\n    \"id\": \"posip\",\n    \"naziv\": \"Pošip\"\n  },\n  {\n    \"id\": \"grk\",\n    \"naziv\": \"Grk\"\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "databucketID": "",
+          "bodyType": "INLINE",
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null,
+      "type": "http"
+    },
+    {
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c006",
+      "documentation": "Sorte crnih vina",
+      "method": "get",
+      "endpoint": "vrste/crno/sorte",
+      "responses": [
+        {
+          "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c007",
+          "body": "[\n  {\n    \"id\": \"plavac-mali\",\n    \"naziv\": \"Plavac mali\"\n  },\n  {\n    \"id\": \"babic\",\n    \"naziv\": \"Babić\"\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "databucketID": "",
+          "bodyType": "INLINE",
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null,
+      "type": "http"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "http://localhost:5173"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "data": [],
+  "folders": [],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c002"
+    },
+    {
+      "type": "route",
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c004"
+    },
+    {
+      "type": "route",
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c006"
+    }
+  ]
+}
