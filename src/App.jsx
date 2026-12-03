@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useDropdown } from './useDropdown.jsx'
 import './App.css'
 
 const api = 'http://127.0.0.1:3001'
@@ -14,13 +15,38 @@ async function dohvatiOpcije(putanja, signal) {
 }
 
 function App() {
-  const [vrsta, setVrsta] = useState('bijelo')
-  const [sorta, setSorta] = useState('')
   const [vrste, setVrste] = useState([])
   const [sorte, setSorte] = useState([])
   const [ucitavaSorte, setUcitavaSorte] = useState(true)
   const [greskaVrsta, setGreskaVrsta] = useState('')
   const [greskaSorti, setGreskaSorti] = useState('')
+
+  const { dropdown: odabirSorte, setValue: setSorta } = useDropdown({
+    id: 'sorta-vina',
+    name: 'sorta',
+    label: 'Sorta',
+    options: sorte,
+    placeholder: ucitavaSorte ? 'Učitavanje sorti…' : 'Odaberi sortu',
+    disabled: !vrste.length || ucitavaSorte || !!greskaSorti,
+  })
+
+  function ponistiSortu() {
+    setSorta('')
+    setSorte([])
+    setGreskaSorti('')
+    setUcitavaSorte(true)
+  }
+
+  const { dropdown: odabirVrste, value: vrsta } = useDropdown({
+    id: 'vrsta-vina',
+    name: 'vrsta',
+    label: 'Vrsta vina',
+    options: vrste,
+    initialValue: 'bijelo',
+    placeholder: vrste.length ? undefined : greskaVrsta ? 'Vrste nisu dostupne' : 'Učitavanje vrsta…',
+    disabled: !vrste.length,
+    onValueChange: ponistiSortu,
+  })
 
   useEffect(() => {
     const zahtjev = new AbortController()
@@ -57,51 +83,17 @@ function App() {
     return () => zahtjev.abort()
   }, [vrsta])
 
-  function promijeniVrstu(event) {
-    setVrsta(event.target.value)
-    setSorta('')
-    setSorte([])
-    setGreskaSorti('')
-    setUcitavaSorte(true)
-  }
-
   return (
     <main>
       <h1>Katalog dalmatinskih vina</h1>
 
       <div>
-        <label htmlFor="vrsta-vina">Vrsta vina</label>{' '}
-        <select
-          id="vrsta-vina"
-          name="vrsta"
-          value={vrste.length ? vrsta : ''}
-          onChange={promijeniVrstu}
-          disabled={!vrste.length}
-        >
-          {!vrste.length && (
-            <option value="">{greskaVrsta ? 'Vrste nisu dostupne' : 'Učitavanje vrsta…'}</option>
-          )}
-          {vrste.map(({ id, naziv }) => (
-            <option key={id} value={id}>{naziv}</option>
-          ))}
-        </select>
+        {odabirVrste}
         {greskaVrsta && <p role="alert">{greskaVrsta}</p>}
       </div>
 
       <div>
-        <label htmlFor="sorta-vina">Sorta</label>{' '}
-        <select
-          id="sorta-vina"
-          name="sorta"
-          value={sorta}
-          onChange={(event) => setSorta(event.target.value)}
-          disabled={!vrste.length || ucitavaSorte || !!greskaSorti}
-        >
-          <option value="">{ucitavaSorte ? 'Učitavanje sorti…' : 'Odaberi sortu'}</option>
-          {sorte.map(({ id, naziv }) => (
-            <option key={id} value={id}>{naziv}</option>
-          ))}
-        </select>
+        {odabirSorte}
         {greskaSorti && !greskaVrsta && <p role="alert">{greskaSorti}</p>}
       </div>
     </main>
