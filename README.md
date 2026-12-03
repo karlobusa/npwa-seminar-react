@@ -1,16 +1,44 @@
-# React + Vite
+# Katalog dalmatinskih vina
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Radna aplikacija objedinjuje React Uvod 2, Router/Class i košaricu. Koristi React 19, react-router-dom i Parcel 2. Priloženi primjeri Router/Class i ContextPortal koriste react-router-dom 6, dok tekstualno pojašnjenje spominje @reach/router. Ova aplikacija koristi react-router-dom 7 i postojeći React 19. Details ostaje klasna komponenta.
 
-Currently, two official plugins are available:
+## Pokretanje
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Potreban je Node.js 22, npm i Mockoon Desktop.
 
-## React Compiler
+1. U ovoj mapi pokreni `npm ci`.
+2. U Mockoonu uvezi `mock-api.json` kao Mockoon data file. Odaberi uvezeno okruženje i pokreni ga na portu 3001. Ako je datoteka promijenjena, ponovno je uvezi.
+3. Otvori `http://127.0.0.1:3001/vrste` i provjeri JSON odgovor.
+4. U ovoj mapi pokreni `npm run dev`.
+5. Otvori `http://localhost:5173`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Mockoon se može pokrenuti i iz drugog terminala naredbom `npx @mockoon/cli@9.10.0 start --data ./mock-api.json`. Prvo pokretanje može preuzeti CLI paket. Ako Mockoon već radi na portu 3001, koristi postojeći proces.
 
-## Expanding the ESLint configuration
+Mockoon i Parcel trebaju raditi istodobno. Poruka o nedostupnim vrstama ili vinima znači da treba provjeriti mock servis i njegov port.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Provjera rada
+
+- Promijeni vrstu vina i provjeri da se promijene ponuđene sorte.
+- Odaberi sortu i klikni „Prikaži vina”. Ponovi s drugom sortom.
+- Gumb „Detalji” otvara zasebnu rutu `/vina/:id` s klasnom komponentom.
+- Dodaj vino u košaricu. „Ne” zatvara Portal modal, a „Da” otvara `/kosarica`.
+- Dodaj isto vino ponovno i provjeri povećanje količine.
+- Otvori nepostojeći ID i provjeri poruku da vino nije pronađeno.
+
+Košarica koristi Context i čuva se tijekom navigacije. Ponovno učitavanje cijele stranice prazni React stanje.
+
+## Kod
+
+- `src/App.jsx` učitava podatke, prikazuje filter i definira rute.
+- `src/useDropdown.jsx` sadrži prilagođeni hook za select kontrole.
+- `src/Rezultati.jsx` prikazuje filtrirana vina i gumbe za detalje.
+- `src/Details.jsx` sadrži klasnu komponentu i dohvat detalja.
+- `src/Kosarica.jsx` sadrži Context provider, dodavanje i Portal modal.
+- `src/kosaricaContext.js` definira zajednički kontekst.
+- `mock-api.json` sadrži Mockoon okruženje i primjere podataka.
+
+## Provjera i izgradnja
+
+Pokreni `npm run lint` i `npm run build`. Parcel sprema izgradnju u `dist/`. Produkcijski poslužitelj treba vraćati `index.html` za React rute. Za obranu koristi razvojni poslužitelj.
+
+Prva verzija Uvoda 1 spremljena je zasebno u predajnom ZIP-u. Aktualne izmjene radne aplikacije nisu automatski prenesene u postojeće predajne ZIP-ove.

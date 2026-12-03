@@ -13,7 +13,10 @@ export function useDropdown({
   const [value, setValue] = useState(initialValue)
 
   function handleChange(event) {
-    setValue(event.target.value)
+    const novaVrijednost = event.target.value
+    if (novaVrijednost === value) return
+
+    setValue(novaVrijednost)
     onValueChange?.()
   }
 

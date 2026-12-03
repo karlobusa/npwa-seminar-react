@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 const valuta = new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' })
 
 export function Rezultati({ vina }) {
+  const navigate = useNavigate()
+
   return (
     <section aria-labelledby="naslov-rezultata">
       <h2 id="naslov-rezultata">Rezultati</h2>
@@ -13,7 +15,9 @@ export function Rezultati({ vina }) {
           {vina.map((vino) => (
             <li key={vino.id}>
               <span>{vino.naziv} · {valuta.format(vino.cijena)} </span>
-              <Link to={`/vina/${vino.id}`}>Detalji za {vino.naziv}</Link>
+              <button type="button" onClick={() => navigate(`/vina/${vino.id}`)}>
+                Detalji za {vino.naziv}
+              </button>
             </li>
           ))}
         </ul>
