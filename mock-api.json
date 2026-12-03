@@ -93,6 +93,35 @@
       "enabled": true,
       "responseMode": null,
       "type": "http"
+    },
+    {
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c008",
+      "documentation": "Popis izmišljenih vina s detaljima",
+      "method": "get",
+      "endpoint": "vina",
+      "responses": [
+        {
+          "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c009",
+          "body": "[\n  {\n    \"id\": \"posip-kameni-vrt\",\n    \"naziv\": \"Pošip Kameni vrt\",\n    \"vrsta\": \"bijelo\",\n    \"vrstaNaziv\": \"Bijelo\",\n    \"sorta\": \"posip\",\n    \"sortaNaziv\": \"Pošip\",\n    \"vinarija\": \"Vinarija Kameni vrt\",\n    \"berba\": 2025,\n    \"cijena\": 15.5,\n    \"opis\": \"Suho bijelo vino s aromama marelice i citrusa.\"\n  },\n  {\n    \"id\": \"posip-jutarnja-vala\",\n    \"naziv\": \"Pošip Jutarnja vala\",\n    \"vrsta\": \"bijelo\",\n    \"vrstaNaziv\": \"Bijelo\",\n    \"sorta\": \"posip\",\n    \"sortaNaziv\": \"Pošip\",\n    \"vinarija\": \"Vinarija Jutarnja vala\",\n    \"berba\": 2024,\n    \"cijena\": 18,\n    \"opis\": \"Punije bijelo vino s notama breskve i mediteranskog bilja.\"\n  },\n  {\n    \"id\": \"grk-pjescani-dvor\",\n    \"naziv\": \"Grk Pješčani dvor\",\n    \"vrsta\": \"bijelo\",\n    \"vrstaNaziv\": \"Bijelo\",\n    \"sorta\": \"grk\",\n    \"sortaNaziv\": \"Grk\",\n    \"vinarija\": \"Vinarija Pješčani dvor\",\n    \"berba\": 2025,\n    \"cijena\": 19,\n    \"opis\": \"Suho bijelo vino s citrusnim mirisom i lagano gorkastim završetkom.\"\n  },\n  {\n    \"id\": \"plavac-mali-suncani-obronak\",\n    \"naziv\": \"Plavac mali Sunčani obronak\",\n    \"vrsta\": \"crno\",\n    \"vrstaNaziv\": \"Crno\",\n    \"sorta\": \"plavac-mali\",\n    \"sortaNaziv\": \"Plavac mali\",\n    \"vinarija\": \"Vinarija Sunčani obronak\",\n    \"berba\": 2023,\n    \"cijena\": 21,\n    \"opis\": \"Crno vino punog tijela s notama tamnog voća.\"\n  },\n  {\n    \"id\": \"babic-suhi-zid\",\n    \"naziv\": \"Babić Suhi zid\",\n    \"vrsta\": \"crno\",\n    \"vrstaNaziv\": \"Crno\",\n    \"sorta\": \"babic\",\n    \"sortaNaziv\": \"Babić\",\n    \"vinarija\": \"Vinarija Suhi zid\",\n    \"berba\": 2024,\n    \"cijena\": 17.5,\n    \"opis\": \"Crno vino izražene svježine s notama višnje i začina.\"\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "databucketID": "",
+          "bodyType": "INLINE",
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null,
+      "type": "http"
     }
   ],
   "proxyMode": false,
@@ -134,6 +163,10 @@
     {
       "type": "route",
       "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c006"
+    },
+    {
+      "type": "route",
+      "uuid": "61cc3a43-6111-48b4-9f35-4a2bbcc8c008"
     }
   ]
 }

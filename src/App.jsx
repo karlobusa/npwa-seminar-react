@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
+import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom'
+import { Details } from './Details.jsx'
+import { Rezultati } from './Rezultati.jsx'
 import { useDropdown } from './useDropdown.jsx'
 import './App.css'
 
 const api = 'http://127.0.0.1:3001'
 
-async function dohvatiOpcije(putanja, signal) {
+async function dohvatiPodatke(putanja, signal) {
   const odgovor = await fetch(`${api}${putanja}`, { signal })
 
   if (!odgovor.ok) {
@@ -14,14 +17,21 @@ async function dohvatiOpcije(putanja, signal) {
   return odgovor.json()
 }
 
-function App() {
+function dohvatiVina(signal) {
+  return dohvatiPodatke('/vina', signal)
+}
+
+function Katalog() {
   const [vrste, setVrste] = useState([])
   const [sorte, setSorte] = useState([])
   const [ucitavaSorte, setUcitavaSorte] = useState(true)
   const [greskaVrsta, setGreskaVrsta] = useState('')
   const [greskaSorti, setGreskaSorti] = useState('')
+  const [vina, setVina] = useState(null)
+  const [greskaVina, setGreskaVina] = useState('')
+  const [filter, setFilter] = useState(null)
 
-  const { dropdown: odabirSorte, setValue: setSorta } = useDropdown({
+  const { dropdown: odabirSorte, value: sorta, setValue: setSorta } = useDropdown({
     id: 'sorta-vina',
     name: 'sorta',
     label: 'Sorta',
@@ -51,7 +61,7 @@ function App() {
   useEffect(() => {
     const zahtjev = new AbortController()
 
-    dohvatiOpcije('/vrste', zahtjev.signal)
+    dohvatiPodatke('/vrste', zahtjev.signal)
       .then((opcije) => {
         if (!zahtjev.signal.aborted) setVrste(opcije)
       })
@@ -67,7 +77,7 @@ function App() {
   useEffect(() => {
     const zahtjev = new AbortController()
 
-    dohvatiOpcije(`/vrste/${vrsta}/sorte`, zahtjev.signal)
+    dohvatiPodatke(`/vrste/${vrsta}/sorte`, zahtjev.signal)
       .then((opcije) => {
         if (!zahtjev.signal.aborted) setSorte(opcije)
       })
@@ -83,20 +93,70 @@ function App() {
     return () => zahtjev.abort()
   }, [vrsta])
 
+  useEffect(() => {
+    const zahtjev = new AbortController()
+
+    dohvatiVina(zahtjev.signal)
+      .then((podaci) => {
+        if (!zahtjev.signal.aborted) setVina(podaci)
+      })
+      .catch(() => {
+        if (!zahtjev.signal.aborted) setGreskaVina('Popis vina nije učitan.')
+      })
+
+    return () => zahtjev.abort()
+  }, [])
+
+  function primijeniFilter(event) {
+    event.preventDefault()
+    setFilter({ vrsta, sorta })
+  }
+
+  const rezultati = filter && vina
+    ? vina.filter((vino) =>
+      vino.vrsta === filter.vrsta && (!filter.sorta || vino.sorta === filter.sorta),
+    )
+    : null
+
   return (
     <main>
       <h1>Katalog dalmatinskih vina</h1>
 
-      <div>
-        {odabirVrste}
-        {greskaVrsta && <p role="alert">{greskaVrsta}</p>}
-      </div>
+      <form onSubmit={primijeniFilter}>
+        <div>
+          {odabirVrste}
+          {greskaVrsta && <p role="alert">{greskaVrsta}</p>}
+        </div>
+        <div>
+          {odabirSorte}
+          {greskaSorti && !greskaVrsta && <p role="alert">{greskaSorti}</p>}
+        </div>
+        <button type="submit" disabled={!vrste.length || ucitavaSorte || !!greskaSorti}>
+          Prikaži vina
+        </button>
+      </form>
 
-      <div>
-        {odabirSorte}
-        {greskaSorti && !greskaVrsta && <p role="alert">{greskaSorti}</p>}
-      </div>
+      {greskaVina && <p role="alert">{greskaVina}</p>}
+      {filter && !vina && !greskaVina && <p role="status">Učitavanje vina…</p>}
+      {rezultati && <Rezultati vina={rezultati} />}
     </main>
+  )
+}
+
+function RutaDetalja() {
+  const { id } = useParams()
+
+  return <Details key={id} id={id} dohvatiVina={dohvatiVina} />
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Katalog />} />
+        <Route path="/vina/:id" element={<RutaDetalja />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
