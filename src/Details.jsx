@@ -1,5 +1,6 @@
 import { Component } from 'react'
 import { Link } from 'react-router-dom'
+import { DodajUKosaricu } from './Kosarica.jsx'
 
 const valuta = new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' })
 
@@ -49,6 +50,7 @@ export class Details extends Component {
               <dt>Berba</dt><dd>{vino.berba}</dd>
               <dt>Cijena</dt><dd>{valuta.format(vino.cijena)}</dd>
             </dl>
+            <DodajUKosaricu vino={vino} />
           </>
         )}
       </main>

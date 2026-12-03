@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom'
 import { Details } from './Details.jsx'
+import { Kosarica, KosaricaProvider } from './Kosarica.jsx'
 import { Rezultati } from './Rezultati.jsx'
 import { useDropdown } from './useDropdown.jsx'
 import './App.css'
@@ -121,6 +122,7 @@ function Katalog() {
   return (
     <main>
       <h1>Katalog dalmatinskih vina</h1>
+      <p><Link to="/kosarica">Otvori košaricu</Link></p>
 
       <form onSubmit={primijeniFilter}>
         <div>
@@ -152,10 +154,13 @@ function RutaDetalja() {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Katalog />} />
-        <Route path="/vina/:id" element={<RutaDetalja />} />
-      </Routes>
+      <KosaricaProvider>
+        <Routes>
+          <Route path="/" element={<Katalog />} />
+          <Route path="/vina/:id" element={<RutaDetalja />} />
+          <Route path="/kosarica" element={<Kosarica />} />
+        </Routes>
+      </KosaricaProvider>
     </BrowserRouter>
   )
 }
