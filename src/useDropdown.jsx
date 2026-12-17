@@ -1,42 +1,23 @@
 import { useState } from 'react'
 
-export function useDropdown({
-  id,
-  name,
-  label,
-  options,
-  initialValue = '',
-  placeholder,
-  disabled = false,
-  onValueChange,
-}) {
-  const [value, setValue] = useState(initialValue)
+export function useDropdown(oznaka, opcije, pocetnaVrijednost, priPromjeni) {
+  const [vrijednost, postaviVrijednost] = useState(pocetnaVrijednost)
 
-  function handleChange(event) {
-    const novaVrijednost = event.target.value
-    if (novaVrijednost === value) return
-
-    setValue(novaVrijednost)
-    onValueChange?.()
+  function promijeni(event) {
+    postaviVrijednost(event.target.value)
+    if (priPromjeni) priPromjeni()
   }
 
-  const dropdown = (
-    <>
-      <label htmlFor={id}>{label}</label>{' '}
-      <select
-        id={id}
-        name={name}
-        value={options.length ? value : ''}
-        onChange={handleChange}
-        disabled={disabled}
-      >
-        {placeholder && <option value="">{placeholder}</option>}
-        {options.map(({ id: optionId, naziv }) => (
-          <option key={optionId} value={optionId}>{naziv}</option>
+  const odabir = (
+    <label>
+      {oznaka}{' '}
+      <select value={vrijednost} onChange={promijeni}>
+        {opcije.map((opcija) => (
+          <option key={opcija.id} value={opcija.id}>{opcija.naziv}</option>
         ))}
       </select>
-    </>
+    </label>
   )
 
-  return { dropdown, value, setValue }
+  return [odabir, vrijednost, postaviVrijednost]
 }
