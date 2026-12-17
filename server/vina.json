@@ -1,0 +1,50 @@
+[
+  {
+    "id": "grgic-posip",
+    "naziv": "Grgić Pošip",
+    "vrsta": "bijelo",
+    "vrstaNaziv": "Bijelo",
+    "sorta": "posip",
+    "sortaNaziv": "Pošip",
+    "vinarija": "Grgić",
+    "berba": 2024,
+    "cijena": "26,98",
+    "opis": "Pošip proizveden u Trsteniku na Pelješcu. Alkohol 13,5 %, boca 0,75 l."
+  },
+  {
+    "id": "zure-grk",
+    "naziv": "Zure Grk",
+    "vrsta": "bijelo",
+    "vrstaNaziv": "Bijelo",
+    "sorta": "grk",
+    "sortaNaziv": "Grk",
+    "vinarija": "Zure",
+    "berba": 2025,
+    "cijena": "29,85",
+    "opis": "Grk iz Lumbarde na Korčuli. Alkohol 13,5 %, boca 0,75 l."
+  },
+  {
+    "id": "grgic-plavac-mali",
+    "naziv": "Grgić Plavac mali",
+    "vrsta": "crno",
+    "vrstaNaziv": "Crno",
+    "sorta": "plavac-mali",
+    "sortaNaziv": "Plavac mali",
+    "vinarija": "Grgić",
+    "berba": 2021,
+    "cijena": "36,60",
+    "opis": "Dalmatinski plavac mali. Alkohol 16 %, boca 0,75 l."
+  },
+  {
+    "id": "testament-babic",
+    "naziv": "Testament Babić",
+    "vrsta": "crno",
+    "vrstaNaziv": "Crno",
+    "sorta": "babic",
+    "sortaNaziv": "Babić",
+    "vinarija": "Testament",
+    "berba": 2022,
+    "cijena": "16,00",
+    "opis": "Dalmatinski babić. Alkohol 13,5 %, boca 0,75 l."
+  }
+]
